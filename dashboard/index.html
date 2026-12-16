@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cierre Financiero</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head>
+<body>
+  <section id="login-view" class="login">
+    <form id="login-form" class="card login-card">
+      <h1>Cierre Financiero</h1>
+      <label>Correo
+        <input id="email" type="email" required value="ana@empresa-a.test" autocomplete="username">
+      </label>
+      <label>Contraseña
+        <input id="password" type="password" required value="Demo1234!" autocomplete="current-password">
+      </label>
+      <button type="submit">Entrar</button>
+      <p id="login-error" class="error"></p>
+    </form>
+  </section>
+
+  <main id="app-view" class="hidden">
+    <header class="topbar">
+      <h1>Cierre Financiero</h1>
+      <div class="userbox">
+        <span id="user-info"></span>
+        <button id="logout" class="secondary">Salir</button>
+      </div>
+    </header>
+
+    <section class="card filters">
+      <label>Cuenta
+        <select id="account"></select>
+      </label>
+      <label>Desde
+        <input id="from-date" type="date" value="2026-11-01">
+      </label>
+      <label>Hasta
+        <input id="to-date" type="date" value="2026-11-07">
+      </label>
+    </section>
+    <p id="status" class="error"></p>
+
+    <section class="cards">
+      <div class="card kpi"><span>Saldo inicial</span><strong id="k-opening">—</strong></div>
+      <div class="card kpi"><span>Ingresos</span><strong id="k-income">—</strong></div>
+      <div class="card kpi"><span>Egresos</span><strong id="k-expense">—</strong></div>
+      <div class="card kpi"><span>Saldo final</span><strong id="k-closing">—</strong></div>
+    </section>
+
+    <section class="charts">
+      <div class="card"><h2>Serie diaria de la cuenta</h2><div class="chart-box"><canvas id="chart-daily"></canvas></div></div>
+      <div class="card"><h2>Saldo final por cuenta</h2><div class="chart-box"><canvas id="chart-accounts"></canvas></div></div>
+    </section>
+
+    <section class="card">
+      <h2>Detalle diario</h2>
+      <table>
+        <thead><tr><th>Fecha</th><th>Ingresos</th><th>Egresos</th><th>Neto</th><th>Saldo</th></tr></thead>
+        <tbody id="table-body"></tbody>
+      </table>
+    </section>
+
+    <section id="tx-section" class="card hidden">
+      <h2>Registrar movimiento</h2>
+      <form id="tx-form" class="filters">
+        <label>Fecha <input id="tx-date" type="date" value="2026-11-05" required></label>
+        <label>Tipo
+          <select id="tx-type"><option value="INCOME">Ingreso</option><option value="EXPENSE">Egreso</option></select>
+        </label>
+        <label>Monto <input id="tx-amount" type="text" inputmode="decimal" placeholder="25.00" required></label>
+        <button type="submit">Guardar</button>
+      </form>
+      <p id="tx-msg"></p>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

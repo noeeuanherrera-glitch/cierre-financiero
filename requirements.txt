@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+strawberry-graphql[fastapi]
+sqlalchemy
+pymysql
+cryptography
+PyJWT
+bcrypt
+python-dotenv
+pytest
+requests
